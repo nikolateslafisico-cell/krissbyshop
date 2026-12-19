@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KRIS BY SHOP — Moda, Bisutería y Perfumes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Fraunces:wght@600;700&family=Playfair+Display:wght@700;800&family=Cormorant+Garamond:wght@600;700&family=DM+Serif+Display&family=Figtree:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&family=Lora:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+/* ===== Paleta de tintes naturales: lino, bosque, salvia y cúrcuma ===== */
+:root{
+  --bg:#F0F2E9; --card:#FBFBF6; --ink:#1F2A24;
+  --primary:#23392F; --secondary:#9CB495; --accent:#D9A441;
+  --radius:16px; --fh:'Young Serif',serif; --fb:'Figtree',sans-serif; --fw:400;
+  --muted:color-mix(in srgb,var(--ink) 68%,var(--bg));
+  --line:color-mix(in srgb,var(--primary) 18%,transparent);
+  --tint:color-mix(in srgb,var(--secondary) 28%,var(--bg));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--fb);background:var(--bg);color:var(--ink);line-height:1.6}
+h1,h2,h3,.brand-name,.brand-monogram,footer strong{font-family:var(--fh);font-weight:var(--fw);line-height:1.15}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-container{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--primary)}
+.brand-monogram{width:44px;height:44px;border-radius:12px;background:var(--primary);color:var(--accent);display:grid;place-items:center;font-size:1.15rem}
+.brand-text{display:flex;flex-direction:column}
+.brand-name{font-size:1.4rem;color:var(--primary)}
+.brand-tagline{font-size:.8rem;color:var(--muted)}
+nav ul{list-style:none;display:flex;gap:22px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--primary);font-weight:600;font-size:.93rem;padding-bottom:2px;border-bottom:2px solid transparent}
+nav a:hover{border-bottom-color:var(--accent)}
+
+.hero{max-width:1180px;margin:0 auto;padding:56px 24px 44px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero-badge{display:inline-block;background:var(--tint);color:var(--primary);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:600;margin-bottom:18px}
+.hero h1{font-size:clamp(2.3rem,4.6vw,3.7rem);color:var(--primary);margin-bottom:18px}
+.hero p{font-size:1.06rem;color:var(--muted);max-width:540px;margin-bottom:26px}
+.hero p strong{color:var(--ink)}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 24px;border-radius:999px;font-weight:700;font-size:.95rem;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--accent);color:var(--primary)}
+.btn-primary:hover{filter:brightness(.94)}
+.btn-secondary{background:transparent;color:var(--primary);border-color:var(--primary)}
+.btn-secondary:hover{background:var(--tint)}
+.hero-visual{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hero-visual img{width:100%;height:170px;object-fit:cover;display:block;border-radius:var(--radius);background:var(--tint)}
+.hero-visual img.arch{grid-column:span 2;height:330px;border-radius:50% 50% var(--radius) var(--radius)/58% 58% var(--radius) var(--radius)}
+
+section{max-width:1180px;margin:0 auto;padding:48px 24px}
+.band{background:var(--tint)}
+.section-header{margin-bottom:30px;max-width:680px}
+.section-header h2{font-size:clamp(1.8rem,3vw,2.4rem);color:var(--primary);margin-bottom:8px}
+.section-header p{color:var(--muted)}
+
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px;align-items:center}
+.filter-btn{padding:9px 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--primary);font-weight:600;font-size:.9rem;cursor:pointer;font-family:inherit}
+.filter-btn.active,.filter-btn:hover{background:var(--primary);color:var(--bg);border-color:var(--primary)}
+
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:22px}
+.product-card{background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.product-img-wrap{position:relative;height:250px;background:var(--tint)}
+.product-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.product-tag{position:absolute;top:12px;left:12px;background:color-mix(in srgb,var(--bg) 92%,transparent);color:var(--primary);font-size:.78rem;font-weight:700;padding:4px 11px;border-radius:999px}
+.product-body{padding:18px;display:flex;flex-direction:column;flex:1}
+.product-body h3{font-size:1.3rem;color:var(--primary);margin-bottom:6px}
+.product-body p{font-size:.9rem;color:var(--muted);margin-bottom:14px;flex:1}
+.product-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.price{font-weight:700;font-size:1.08rem;color:var(--primary)}
+.order-btn{padding:8px 16px;border-radius:999px;border:none;background:var(--primary);color:var(--bg);font-weight:700;font-size:.84rem;cursor:pointer;font-family:inherit}
+.order-btn:hover{filter:brightness(1.25)}
+
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.info-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.info-card h3{color:var(--primary);margin-bottom:8px;font-size:1.25rem}
+.info-card p{color:var(--muted);font-size:.94rem}
+
+.payment-panel{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--radius) + 8px);padding:32px 26px}
+.payment-methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:22px 0}
+.pay-option{background:var(--bg);border:2px solid var(--line);border-radius:var(--radius);padding:16px;cursor:pointer;text-align:left;color:inherit}
+.pay-option.selected,.pay-option:hover{border-color:var(--primary);background:var(--tint)}
+.pay-option strong{display:block;color:var(--primary);margin-bottom:4px}
+.pay-option span{font-size:.85rem;color:var(--muted)}
+.selected-pay-note{background:var(--tint);border-left:4px solid var(--accent);padding:14px 16px;border-radius:10px;font-size:.93rem;color:var(--primary)}
+
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:28px}
+.review-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.stars{color:var(--accent);font-size:1.05rem;margin-bottom:8px;letter-spacing:2px}
+.review-card p{font-size:.93rem;color:var(--muted);margin-bottom:10px}
+.review-author{font-weight:700;font-size:.88rem;color:var(--primary)}
+.review-form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;max-width:680px;display:grid;gap:12px}
+.review-form strong{color:var(--primary);font-family:var(--fh);font-weight:var(--fw);font-size:1.2rem}
+.review-form input,.review-form textarea,.review-form select{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--line);font-family:inherit;font-size:.93rem;background:var(--bg);color:var(--ink)}
+.review-form .btn{justify-self:start}
+
+footer{background:var(--primary);color:var(--bg);text-align:center;padding:30px 20px 22px;margin-top:32px;font-size:.92rem}
+footer strong{font-size:1.2rem;display:block;margin-bottom:4px}
+.adm-link{margin-top:18px;background:none;border:none;color:inherit;opacity:.65;font:inherit;font-size:.8rem;text-decoration:underline;cursor:pointer}
+.adm-link:hover{opacity:1}
+
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:28px}}
+
+/* ===== Modo administración ===== */
+.admin-only{display:none!important}
+body.admin .admin-only{display:inline-flex!important}
+body.admin [data-e]{outline:1.5px dashed var(--accent);outline-offset:3px;cursor:text}
+body.admin [data-hero]{outline:2px dashed var(--accent);outline-offset:-2px;cursor:pointer}
+body.admin{padding-bottom:70px}
+.edit-btn{padding:6px 12px;border-radius:999px;border:1.5px dashed var(--primary);background:transparent;color:var(--primary);font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit}
+#panel,dialog{font-family:system-ui,sans-serif;color:#1d1d1d;font-size:14px;line-height:1.4}
+#panel{position:fixed;right:16px;bottom:16px;z-index:300;width:min(350px,calc(100% - 32px));max-height:calc(100vh - 32px);overflow:auto;background:#fff;border:1px solid #cfcfcf;border-radius:14px;box-shadow:0 12px 44px rgba(0,0,0,.28)}
+#panel[hidden]{display:none}
+#panel .ph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:#222;color:#fff;border-radius:14px 14px 0 0;position:sticky;top:0;z-index:1}
+#panel.min .pb{display:none}
+#panel .pb{padding:12px 14px}
+#panel button,dialog button{font:inherit;cursor:pointer;border:1px solid #bbb;background:#f4f4f4;color:#1d1d1d;border-radius:8px;padding:7px 12px}
+#panel .ph button{background:#fff3;color:#fff;border-color:#fff6;padding:4px 10px}
+#panel .hint{color:#555;margin-bottom:10px}
+#panel details{border-top:1px solid #e3e3e3;padding:8px 0}
+#panel summary{font-weight:700;cursor:pointer;padding:4px 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.g2 label,#panel label{display:grid;gap:3px;font-size:12px;color:#444}
+#panel input[type=color]{width:100%;height:34px;padding:2px;border:1px solid #bbb;border-radius:8px;background:#fff}
+#panel input[type=text],#panel input[type=password],#panel select,dialog input,dialog select,dialog textarea{width:100%;padding:8px 10px;border:1px solid #bbb;border-radius:8px;font:inherit;background:#fff;color:#1d1d1d}
+.pre{display:flex;flex-wrap:wrap;gap:3px;align-items:center;text-align:left}
+.pre i{width:16px;height:16px;border-radius:50%;border:1px solid #0003;display:inline-block}
+.pre span{flex-basis:100%;font-size:12px}
+#thumbs{display:flex;gap:8px;margin:8px 0}
+#thumbs button{width:64px;height:64px;background-size:cover;background-position:center;border-radius:10px;border:2px solid #bbb}
+.acts{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid #e3e3e3;padding-top:12px;margin-top:6px}
+.acts .go{background:#23392F;color:#fff;border-color:#23392F}
+#pmsg{font-size:12px;color:#2a6b3a;margin-top:8px;min-height:1em}
+dialog{border:none;border-radius:14px;padding:22px;width:min(440px,92vw);box-shadow:0 12px 44px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog form{display:grid;gap:12px}
+dialog label{display:grid;gap:4px;font-weight:600}
+dialog .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+dialog .go{background:#23392F;color:#fff;border-color:#23392F}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="#inicio" class="brand">
+      <div class="brand-monogram">KB</div>
+      <div class="brand-text">
+        <span class="brand-name" data-e>KRIS BY SHOP</span>
+        <span class="brand-tagline" data-e>Actitud que deja huella</span>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#catalogo" data-e>Catálogo</a></li>
+        <li><a href="#transparencia" data-e>Cómo Surtimos</a></li>
+        <li><a href="#pagos" data-e>Pagos Directos</a></li>
+        <li><a href="#resenas" data-e>Reseñas</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div>
+      <span class="hero-badge" data-e>Medellín • Colombia • Moda, Bisutería y Perfumes</span>
+      <h1 data-e>Tu estilo habla antes que tú con KRIS BY SHOP</h1>
+      <p data-e>Curaduría exclusiva en <strong>moda femenina</strong>, <strong>bisutería delicada</strong> y <strong>perfumes memorables</strong>. Trabajamos bajo pedido verificado: confirmamos disponibilidad real antes de recibir tu pago para que compres con total confianza.</p>
+      <div class="hero-actions">
+        <a href="#catalogo" class="btn btn-primary" data-e>Ver Colección</a>
+        <a href="#pagos" class="btn btn-secondary" data-e>Métodos de Pago Seguros</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img class="arch" data-hero="0" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80" alt="Moda femenina elegante" />
+      <img data-hero="1" src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" alt="Bisutería fina dorada" />
+      <img data-hero="2" src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80" alt="Perfumes femeninos" />
+    </div>
+  </section>
+
+  <section id="catalogo">
+    <div class="section-header">
+      <h2 data-e>Nuestra Colección Curada</h2>
+      <p data-e>Exclusivamente Moda, Bisutería y Perfumes seleccionados con atención al detalle y entrega en Medellín y toda Colombia.</p>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="todos">Todos</button>
+      <button class="filter-btn" data-filter="moda">Moda</button>
+      <button class="filter-btn" data-filter="bisuteria">Bisutería</button>
+      <button class="filter-btn" data-filter="perfumes">Perfumes</button>
+      <button class="edit-btn admin-only" id="addP" type="button">+ Agregar producto</button>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <div class="band">
+    <section id="transparencia">
+      <div class="section-header">
+        <h2 data-e>Curaduría Bajo Pedido Verificado</h2>
+        <p data-e>En KRIS BY SHOP somos transparentes contigo: no prometemos stock ficticio, validamos cada pieza con nuestros aliados en Medellín y Colombia.</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-card"><h3 data-e>1. Confirmación Real</h3><p data-e>Antes de que realices cualquier pago, verificamos talla, color o referencia directamente con nuestro proveedor aliado.</p></div>
+        <div class="info-card"><h3 data-e>2. Cero Sorpresas</h3><p data-e>Te informamos el tiempo exacto de despacho y entrega en Medellín, el Valle de Aburrá y otras ciudades de Colombia.</p></div>
+        <div class="info-card"><h3 data-e>3. Compra Protegida</h3><p data-e>Sin códigos QR en la página para evitar estafas. Todos los pagos se coordinan por transferencia directa o de contado.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <section id="pagos">
+    <div class="payment-panel">
+      <div class="section-header">
+        <h2 data-e>Pagos Directos y Seguros (Sin Códigos QR)</h2>
+        <p data-e>Por tu seguridad, en KRIS BY SHOP no utilizamos códigos QR. Elige tu medio de pago preferido:</p>
+      </div>
+      <div class="payment-methods">
+        <div class="pay-option selected" role="button" tabindex="0" data-pay="bancolombia"><strong data-e>Bancolombia</strong><span data-e>Transferencia directa a cuenta de ahorros verificada.</span></div>
+        <div class="pay-option" role="button" tabindex="0" data-pay="nequi"><strong data-e>Nequi</strong><span data-e>Envío rápido y directo por número autorizado.</span></div>
+        <div class="pay-option" role="button" tabindex="0" data-pay="nubank"><strong data-e>Nu Bank</strong><span data-e>Transferencia desde tu cuenta Nu sin complicaciones.</span></div>
+        <div class="pay-option" role="button" tabindex="0" data-pay="contado"><strong data-e>Pago de Contado</strong><span data-e>Pago directo al confirmar entrega en Medellín.</span></div>
+      </div>
+      <div class="selected-pay-note" id="payNote"><strong>Bancolombia seleccionado:</strong> Confirmamos la disponibilidad de tu pedido y te compartimos el número de cuenta verificado directamente por mensaje antes de transferir.</div>
+    </div>
+  </section>
+
+  <section id="resenas">
+    <div class="section-header">
+      <h2 data-e>Lo que dicen nuestras clientas</h2>
+      <p data-e>Experiencias reales de compras en moda, bisutería y perfumes con atención personalizada.</p>
+    </div>
+    <div class="reviews-grid" id="reviewsGrid">
+      <article class="review-card"><div class="stars">★★★★★</div><p data-e>“Me encantó la honestidad desde el principio: confirmaron mi talla antes de pagar por Nequi y el vestido llegó tal cual las fotos.”</p><div class="review-author" data-e>Valeria M. — Envigado</div></article>
+      <article class="review-card"><div class="stars">★★★★★</div><p data-e>“La bisutería se ve súper fina y el perfume dura muchísimo. Qué tranquilidad que no usen códigos QR raros para cobrar.”</p><div class="review-author" data-e>Camila R. — El Poblado</div></article>
+      <article class="review-card"><div class="stars">★★★★★</div><p data-e>“Excelente asesoría para combinar el conjunto y el collar. Pagué por Bancolombia y la entrega en Medellín fue muy cumplida.”</p><div class="review-author" data-e>Laura G. — Sabaneta</div></article>
+    </div>
+    <form class="review-form" id="reviewForm">
+      <strong>Deja tu reseña</strong>
+      <input type="text" id="revName" placeholder="Tu nombre y ciudad (ej. Ana - Medellín)" required />
+      <select id="revStars"><option value="5">5 estrellas</option><option value="4">4 estrellas</option><option value="3">3 estrellas</option></select>
+      <textarea id="revText" rows="3" placeholder="Cuéntanos cómo fue tu experiencia con KRIS BY SHOP..." required></textarea>
+      <button type="submit" class="btn btn-primary">Publicar reseña</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <strong data-e>KRIS BY SHOP</strong>
+  <p data-e>Moda, Bisutería y Perfumes • Medellín, Colombia • Pagos directos sin QR</p>
+  <button type="button" class="adm-link" id="adminBtn">Modo administración</button>
+</footer>
+
+<!-- Panel de administración -->
+<aside id="panel" hidden>
+  <div class="ph"><strong>Modo administración</strong><span><button type="button" id="minA" aria-label="Minimizar panel">−</button> <button type="button" id="exitA">Salir</button></span></div>
+  <div class="pb">
+    <p class="hint">Haz clic en cualquier texto con borde punteado para editarlo. Haz clic en una foto de portada para cambiarla. Cada producto tiene su botón Editar.</p>
+    <details open><summary>Colores y tonos</summary>
+      <div class="g2" id="presets"></div>
+      <div class="g2" id="colors"></div>
+      <label style="margin-top:8px">Redondeo de esquinas<input type="range" id="radius" min="0" max="32" /></label>
+    </details>
+    <details><summary>Tipografías</summary>
+      <label style="margin-top:8px">Títulos<select id="fh"></select></label>
+      <label style="margin-top:8px">Texto<select id="fb"></select></label>
+    </details>
+    <details><summary>Imagen de portada</summary>
+      <label style="margin-top:8px">Enlace (URL) de la foto principal<input type="text" id="cover" placeholder="https://..." /></label>
+      <p class="hint" style="margin-top:8px">O sube las fotos desde tu equipo:</p>
+      <div id="thumbs"></div>
+    </details>
+    <details><summary>Acceso</summary>
+      <label style="margin-top:8px">PIN de administración (déjalo vacío para quitarlo)<input type="text" id="pin" inputmode="numeric" autocomplete="off" /></label>
+    </details>
+    <div class="acts">
+      <button type="button" class="go" id="exp">Descargar página lista</button>
+      <button type="button" id="disc">Descartar cambios</button>
+    </div>
+    <p id="pmsg" role="status"></p>
+  </div>
+</aside>
+
+<input type="file" id="file" accept="image/*" hidden />
+
+<dialog id="pinD">
+  <form id="pinF">
+    <label>PIN de administración<input type="password" id="pinIn" inputmode="numeric" autocomplete="off" /></label>
+    <p id="pinErr" style="color:#b3261e;min-height:1em"></p>
+    <div class="row"><button type="button" id="pinX">Cancelar</button><button class="go" type="submit">Entrar</button></div>
+  </form>
+</dialog>
+
+<dialog id="pdlg">
+  <form id="pform">
+    <strong style="font-size:16px">Producto</strong>
+    <label>Nombre<input type="text" id="pn" required /></label>
+    <label>Precio<input type="text" id="pp" placeholder="$100.000" required /></label>
+    <label>Categoría<select id="pc"><option value="moda">Moda</option><option value="bisuteria">Bisutería</option><option value="perfumes">Perfumes</option></select></label>
+    <label>Descripción<textarea id="pd" rows="3"></textarea></label>
+    <label>Foto (enlace)<input type="text" id="pi" placeholder="https://..." /></label>
+    <label>…o sube una foto<input type="file" id="pfile" accept="image/*" /></label>
+    <div class="row"><button type="button" id="pdel">Eliminar</button><button type="button" id="pcan">Cancelar</button><button class="go" type="submit">Guardar</button></div>
+  </form>
+</dialog>
+
+<script id="saved" type="application/json">{}</script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='krisbyshop_v1',R=document.documentElement;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+/* ---- Valores por defecto ---- */
+const DT={bg:'#F0F2E9',card:'#FBFBF6',ink:'#1F2A24',primary:'#23392F',secondary:'#9CB495',accent:'#D9A441',radius:16};
+const PRE=[
+ ['Bosque y cúrcuma',{bg:'#F0F2E9',card:'#FBFBF6',ink:'#1F2A24',primary:'#23392F',secondary:'#9CB495',accent:'#D9A441'}],
+ ['Índigo y rubia',{bg:'#F1EFE8',card:'#FBFAF6',ink:'#1E2430',primary:'#2C3E63',secondary:'#A9B7CF',accent:'#E8A890'}],
+ ['Vino y salvia',{bg:'#F5EEE8',card:'#FFFBF7',ink:'#2E2321',primary:'#5A2E35',secondary:'#A8B89A',accent:'#E3B07E'}],
+ ['Lila y azul (original)',{bg:'#F7F0F8',card:'#FFFFFF',ink:'#2B1F33',primary:'#3B234A',secondary:'#5282B8',accent:'#D6B4E4'}]
+];
+const COLS=[['bg','Fondo'],['card','Tarjetas'],['ink','Texto'],['primary','Principal'],['secondary','Apoyo'],['accent','Acento y botones']];
+const HF={'Young Serif':400,'DM Serif Display':400,'Fraunces':600,'Playfair Display':700,'Cormorant Garamond':700};
+const BF=['Figtree','Plus Jakarta Sans','DM Sans','Lora'];
+const CATS={moda:'Moda',bisuteria:'Bisutería',perfumes:'Perfumes'};
+const DP=[
+ ['moda','Conjunto Esencia Urbana','Silueta estilizada y tela fresca con caída impecable, ideal para pasar del día a la noche con elegancia.','$145.000','photo-1515886657613-9f3515b0c78f'],
+ ['moda','Vestido Satinado Noir','Corte favorecedor y brillo sutil para cenas, celebraciones y eventos especiales en Medellín.','$168.000','photo-1539008835657-9e8e9680c956'],
+ ['moda','Vestido Floral Brisa','Diseño fluido y femenino con tonos suaves que resaltan naturalidad y frescura.','$139.000','photo-1496747611176-843222e1e57c'],
+ ['moda','Blazer Sastre Aura','Estructura moderna en corte limpio, perfecto para proyectar seguridad en reuniones o salidas.','$155.000','photo-1551488831-00ddcb6c6bd3'],
+ ['bisuteria','Set Pulseras Luz Dorada','Acabado en tono oro cálido de diseño minimalista para combinar en capas o usar solas.','$58.000','photo-1611591437281-460bfbe1220a'],
+ ['bisuteria','Aretes Perla & Destello','Ligeros y sofisticados, pensados para iluminar tu rostro en cualquier ocasión.','$49.000','photo-1535632066927-ab7c9ab60908'],
+ ['bisuteria','Collar Doble Armonía','Cadena delicada de dos niveles con dije central sutil que eleva cualquier blusa o vestido.','$64.000','photo-1599643477877-530eb83abc8e'],
+ ['perfumes','Fragancia Velvet Bloom','Notas florales cálidas con un toque suave de vainilla ideal para dejar una estela inolvidable.','$125.000','photo-1594035910387-fea47794261f'],
+ ['perfumes','Fragancia Bruma Azul','Aroma limpio, fresco y sofisticado con salida cítrica ligera para uso diario.','$118.000','photo-1588405748880-12d1d2a59f75'],
+ ['perfumes','Fragancia Ámbar Ciruela','Combinación envolvente de frutos oscuros, ámbar suave y maderas dulces para la noche.','$135.000','photo-1563170351-be82bc888aa4']
+].map((a,i)=>({id:'p'+i,cat:a[0],name:a[1],desc:a[2],price:a[3],img:`https://images.unsplash.com/${a[4]}?auto=format&fit=crop&w=700&q=80`}));
+const PAY={
+ bancolombia:'<strong>Bancolombia seleccionado:</strong> Confirmamos la disponibilidad de tu pedido y te compartimos el número de cuenta verificado directamente por mensaje antes de transferir.',
+ nequi:'<strong>Nequi seleccionado:</strong> Una vez validada tu referencia con el proveedor, te enviamos el número Nequi autorizado para tu transferencia segura.',
+ nubank:'<strong>Nu Bank seleccionado:</strong> Te brindamos los datos de la cuenta Nu verificada únicamente después de confirmar existencia de tu prenda, bisutería o perfume.',
+ contado:'<strong>Pago de Contado seleccionado:</strong> Coordinamos tu entrega en Medellín para que pagues directamente al recibir tu pedido.'
+};
+
+/* ---- Estado: navegador del dueño > datos incluidos en el archivo ---- */
+const embedded=()=>{try{return JSON.parse($('#saved').textContent)||{}}catch(e){return {}}};
+let S=null;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+S=S||embedded();
+S.theme={...DT,...S.theme};
+S.fonts={head:'Young Serif',body:'Figtree',...S.fonts};
+S.texts=S.texts||{};S.hero=S.hero||[];
+S.products=S.products||DP.map(p=>({...p}));
+S.pin=S.pin??'1234';
+
+const msg=t=>{const m=$('#pmsg');if(m)m.textContent=t};
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(S));msg('Cambios guardados en este navegador.')}
+  catch(e){msg('No se pudo guardar (¿imagen muy pesada?). Descarga la página para conservar los cambios.')}
+}
+
+/* ---- Aplicar estado ---- */
+function applyTheme(){
+  const t=S.theme,st=R.style;
+  ['bg','card','ink','primary','secondary','accent'].forEach(k=>st.setProperty('--'+k,t[k]));
+  st.setProperty('--radius',t.radius+'px');
+  st.setProperty('--fh',`'${S.fonts.head}',serif`);
+  st.setProperty('--fw',HF[S.fonts.head]||600);
+  st.setProperty('--fb',`'${S.fonts.body}',${/Lora/.test(S.fonts.body)?'serif':'sans-serif'}`);
+}
+const applyHero=()=>$$('[data-hero]').forEach((im,i)=>{if(S.hero[i])im.src=S.hero[i]});
+$$('[data-e]').forEach((el,i)=>{el.dataset.k='e'+i;if(S.texts[el.dataset.k]!=null)el.innerHTML=S.texts[el.dataset.k]});
+
+let filter='todos';
+function renderProducts(){
+  $('#productGrid').innerHTML=S.products.filter(p=>filter==='todos'||p.cat===filter).map(p=>`
+  <article class="product-card"><div class="product-img-wrap"><span class="product-tag">${CATS[p.cat]||''}</span><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"></div>
+  <div class="product-body"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
+  <div class="product-footer"><span class="price">${esc(p.price)}</span><button class="order-btn" data-sel="${p.id}">Consultar</button><button class="edit-btn admin-only" data-edit="${p.id}">Editar</button></div></div></article>`).join('');
+}
+
+/* ---- Catálogo ---- */
+$$('.filter-btn').forEach(b=>b.addEventListener('click',()=>{
+  $$('.filter-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  filter=b.dataset.filter;renderProducts();
+}));
+$('#productGrid').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.edit)return openP(b.dataset.edit);
+  const p=S.products.find(x=>x.id===b.dataset.sel);if(!p)return;
+  const n=$('#payNote');
+  n.innerHTML='<strong></strong> Primero verificamos disponibilidad real con nuestro aliado y luego te enviamos los datos del medio de pago elegido.';
+  n.firstChild.textContent='Producto seleccionado: '+p.name+'.';
+  $('#pagos').scrollIntoView({behavior:'smooth'});
+});
+
+/* ---- Pagos ---- */
+$$('.pay-option').forEach(o=>{
+  const pick=()=>{$$('.pay-option').forEach(x=>x.classList.remove('selected'));o.classList.add('selected');$('#payNote').innerHTML=PAY[o.dataset.pay]};
+  o.addEventListener('click',pick);
+  o.addEventListener('keydown',e=>{if(!admin&&e.target===o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick()}});
+});
+
+/* ---- Reseñas ---- */
+$('#reviewForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('#revName').value.trim(),t=$('#revText').value.trim(),s=+$('#revStars').value;
+  if(!n||!t)return;
+  const c=document.createElement('article');c.className='review-card';
+  const st=document.createElement('div');st.className='stars';st.textContent='★'.repeat(s);
+  const p=document.createElement('p');p.textContent='“'+t+'”';
+  const a=document.createElement('div');a.className='review-author';a.textContent=n;
+  c.append(st,p,a);$('#reviewsGrid').prepend(c);e.target.reset();
+});
+
+/* ---- Imágenes (se reducen para que pesen poco) ---- */
+const img2url=f=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{
+  const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');
+  c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.82))};im.src=fr.result};fr.readAsDataURL(f)});
+let cb=null;const fi=$('#file');
+fi.addEventListener('change',async()=>{if(fi.files[0]&&cb)cb(await img2url(fi.files[0]));fi.value=''});
+const pickFile=f=>{cb=f;fi.click()};
+const setHero=(i,u)=>{S.hero[i]=u;applyHero();save();if(admin)buildPanel()};
+$$('[data-hero]').forEach((im,i)=>im.addEventListener('click',()=>admin&&pickFile(u=>setHero(i,u))));
+
+/* ---- Editor de productos ---- */
+const D=$('#pdlg');let cur,isNew;
+function openP(id){
+  isNew=!id;
+  cur=id?S.products.find(p=>p.id===id):{id:'p'+Date.now(),cat:'moda',name:'',desc:'',price:'',img:''};
+  $('#pn').value=cur.name;$('#pp').value=cur.price;$('#pc').value=cur.cat;$('#pd').value=cur.desc;$('#pi').value=cur.img;
+  $('#pdel').hidden=isNew;D.showModal();
+}
+$('#addP').addEventListener('click',()=>openP());
+$('#pcan').addEventListener('click',()=>D.close());
+$('#pfile').addEventListener('change',async e=>{if(e.target.files[0])$('#pi').value=await img2url(e.target.files[0])});
+$('#pform').addEventListener('submit',e=>{
+  e.preventDefault();
+  Object.assign(cur,{name:$('#pn').value.trim(),price:$('#pp').value.trim(),cat:$('#pc').value,desc:$('#pd').value.trim(),img:$('#pi').value.trim()});
+  if(isNew)S.products.push(cur);
+  save();renderProducts();D.close();
+});
+$('#pdel').addEventListener('click',()=>{
+  if(!confirm('¿Eliminar este producto?'))return;
+  S.products=S.products.filter(p=>p!==cur);save();renderProducts();D.close();
+});
+
+/* ---- Modo administración ---- */
+let admin=false;
+function setAdmin(on){
+  admin=on;document.body.classList.toggle('admin',on);
+  $$('[data-e]').forEach(e=>on?e.setAttribute('contenteditable','true'):e.removeAttribute('contenteditable'));
+  $('#panel').hidden=!on;if(on)buildPanel();
+}
+function buildPanel(){
+  $('#presets').innerHTML=PRE.map((p,i)=>`<button type="button" class="pre" data-pre="${i}">${['primary','secondary','accent','bg'].map(k=>`<i style="background:${p[1][k]}"></i>`).join('')}<span>${p[0]}</span></button>`).join('');
+  $('#colors').innerHTML=COLS.map(([k,l])=>`<label>${l}<input type="color" data-c="${k}" value="${S.theme[k]}"></label>`).join('');
+  $('#radius').value=S.theme.radius;
+  $('#fh').innerHTML=Object.keys(HF).map(f=>`<option${f===S.fonts.head?' selected':''}>${f}</option>`).join('');
+  $('#fb').innerHTML=BF.map(f=>`<option${f===S.fonts.body?' selected':''}>${f}</option>`).join('');
+  const h0=$('[data-hero="0"]').src;$('#cover').value=h0.startsWith('data:')?'':h0;
+  $('#thumbs').innerHTML=$$('[data-hero]').map((im,i)=>`<button type="button" data-up="${i}" style="background-image:url('${im.src}')" aria-label="Cambiar foto ${i+1}"></button>`).join('');
+  $('#pin').value=S.pin;
+}
+const P=$('#panel');
+P.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.c){S.theme[t.dataset.c]=t.value;applyTheme();save()}
+  else if(t.id==='radius'){S.theme.radius=+t.value;applyTheme();save()}
+  else if(t.id==='pin'){S.pin=t.value.trim();save()}
+});
+P.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='fh'){S.fonts.head=t.value;applyTheme();save()}
+  if(t.id==='fb'){S.fonts.body=t.value;applyTheme();save()}
+  if(t.id==='cover'){setHero(0,t.value.trim())}
+});
+P.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pre){Object.assign(S.theme,PRE[b.dataset.pre][1]);applyTheme();buildPanel();save()}
+  if(b.dataset.up!=null)pickFile(u=>setHero(+b.dataset.up,u));
+});
+$('#minA').addEventListener('click',()=>P.classList.toggle('min'));
+$('#exitA').addEventListener('click',()=>setAdmin(false));
+$('#disc').addEventListener('click',()=>{if(confirm('¿Descartar los cambios que no has descargado?')){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}});
+$('#exp').addEventListener('click',()=>{
+  const c=R.cloneNode(true);
+  c.querySelector('body').classList.remove('admin');
+  c.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
+  c.querySelector('#panel').hidden=true;
+  c.querySelectorAll('#presets,#colors,#thumbs,#productGrid').forEach(e=>e.innerHTML='');
+  c.querySelector('#saved').textContent=JSON.stringify(S).replace(/</g,'\\u003c');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>\n'+c.outerHTML],{type:'text/html'}));
+  a.download='kris-by-shop.html';a.click();
+  msg('Archivo descargado. Súbelo a tu hosting para que todos vean los cambios.');
+});
+
+/* Entrada con PIN */
+const PD=$('#pinD');
+$('#adminBtn').addEventListener('click',()=>{if(!S.pin)return setAdmin(true);$('#pinIn').value='';$('#pinErr').textContent='';PD.showModal();$('#pinIn').focus()});
+$('#pinX').addEventListener('click',()=>PD.close());
+$('#pinF').addEventListener('submit',e=>{
+  e.preventDefault();
+  if($('#pinIn').value===S.pin){PD.close();setAdmin(true)}else $('#pinErr').textContent='PIN incorrecto.';
+});
+
+/* Edición de textos en línea */
+document.addEventListener('input',e=>{
+  const el=e.target.closest&&e.target.closest('[data-e]');
+  if(admin&&el){S.texts[el.dataset.k]=el.innerHTML;save()}
+});
+document.addEventListener('keydown',e=>{if(admin&&e.key==='Enter'&&e.target.closest&&e.target.closest('[data-e]')){e.preventDefault();e.target.blur()}});
+document.addEventListener('paste',e=>{
+  if(admin&&e.target.closest&&e.target.closest('[data-e]')){e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))}
+});
+document.addEventListener('click',e=>{if(admin&&e.target.closest('header a,a[data-e]'))e.preventDefault()},true);
+
+applyTheme();applyHero();renderProducts();
+})();
+</script>
+</body>
+</html>
